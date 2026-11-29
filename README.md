@@ -14,7 +14,8 @@ An Editor add-on for **OpenViva.VivaSDK** that prepares VRoid **VRM 0.0** charac
 2. Click **`+` → Add package from git URL...** and install **UniVRM (VRM 0.0)**:
    - `https://github.com/vrm-c/UniVRM.git?path=/Packages/UniGLTF#v0.131.4`
    - `https://github.com/vrm-c/UniVRM.git?path=/Packages/VRM#v0.131.4`
-3. Add this package via **Add package from git URL...** using your repository's `.git` URL.
+3. Add this package via **Add package from git URL...** using this repository's `.git` URL:
+   - `https://github.com/Kisifosabo6/VRM-to-viva.git`
 4. *(Optional, for 52 ARKit facial blendshapes)* Download **NEB Lite** from [ReForge Mode on Ko-fi](https://ko-fi.com/s/ad2b08fa67) and import **`VRM0 - NEB Lite v2.0.0f .unitypackage`** (rather than the `1.2.2`, `2.0a-beta`, or `AddOn_BlendShapeClipMaker` packages) into your project.
 
 ## Usage
