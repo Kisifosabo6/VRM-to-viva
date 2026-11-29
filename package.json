@@ -1,0 +1,14 @@
+{
+  "name": "com.community.vivasdk-vrm-prep",
+  "version": "1.0.0",
+  "displayName": "VivaSDK VRM Prep",
+  "description": "Editor tool to prepare VRoid VRM 0.0 characters for OpenViva .viva export (splits Body by material, converts UniGLTF/MToon materials to lilToon, strips VRM scripts, and attaches VivaDescriptor).",
+  "unity": "2022.3",
+  "keywords": [
+    "vrm",
+    "vroid",
+    "openviva",
+    "viva",
+    "avatar"
+  ]
+}
