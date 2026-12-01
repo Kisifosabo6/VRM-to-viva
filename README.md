@@ -28,3 +28,13 @@ An Editor add-on for **OpenViva.VivaSDK** that prepares VRoid **VRM 0.0** charac
 3. *(Optional)* Open **ReForge Mode → NEB 2.0**, check **Use Reference Model**, select your character's `Face`, and click **Copy Blendshapes**.
 4. Open **VivaSDK → Prepare VRM for Viva**, assign your character, and click **Prepare VRM for Viva**.
 5. Export via **VivaSDK → Character Exporter**.
+
+## Alternative Workflow (With Blender Edits)
+
+If you want to do custom mesh, outfit, or accessory modifications in **Blender** after adding NEB blendshapes:
+
+1. Import the **VRM 0.0** into Unity and apply **NEB 2.0** to `Face` first (while the vertex count still matches VRoid's `4,709` vertices).
+2. Take the model into **Blender** for your custom edits (e.g., via Unity's FBX Exporter or VRM export).
+3. Export back from Blender as **`.fbx`** with **Apply Modifiers unchecked** (so the `Face` shape keys are preserved).
+4. Re-import the `.fbx` into Unity with **Rig: Humanoid**, **Import Blend Shapes: ON**, and **Mesh Compression: Off** (using `lilToon` materials).
+5. Add `VivaDescriptor`, `VivaPhysicsBone`, and `VivaCollider` (or run **VivaSDK → Prepare VRM for Viva** if any `UniGLTF`/`MToon` materials or VRM scripts remain), then export via **VivaSDK → Character Exporter**.
