@@ -1,7 +1,9 @@
 {
   "name": "VivaVrmPrep.Editor",
   "rootNamespace": "",
-  "references": [],
+  "references": [
+    "VivaVrmPrep.Runtime"
+  ],
   "includePlatforms": [
     "Editor"
   ],

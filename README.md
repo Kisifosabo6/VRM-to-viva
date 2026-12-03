@@ -27,7 +27,30 @@ An Editor add-on for **OpenViva.VivaSDK** that prepares VRoid **VRM 0.0** charac
 2. Drop the `.vrm` into `Assets/` and drag the prefab into your Scene.
 3. *(Optional)* Open **ReForge Mode → NEB 2.0**, check **Use Reference Model**, select your character's `Face`, and click **Copy Blendshapes**.
 4. Open **VivaSDK → Prepare VRM for Viva**, assign your character, and click **Prepare VRM for Viva**.
-5. Export via **VivaSDK → Character Exporter**.
+5. *(Optional)* Test your `VivaPhysicsBone` and `VivaCollider` setup in real time using **VivaSDK → MagicaCloth2 Preview** (see [Physics Preview Mode](#physics-preview-mode-vivaphysicsbone--vivacollider) below).
+6. Export via **VivaSDK → Character Exporter**.
+
+## Physics Preview Mode (`VivaPhysicsBone` & `VivaCollider`)
+
+`VivaPhysicsBone` and `VivaCollider` only draw gizmos in Edit Mode. **VivaSDK → MagicaCloth2 Preview** lets you test them live in Play Mode before exporting to `.viva`:
+
+1. **Choose a Physics Backend:**
+   - **Auto** *(default)* — Uses **MagicaCloth2** if it is imported in your project (e.g., in `Assets/Paid/`), or falls back to the **Free Built-in SpringBone** (`VivaSpringBonePreview`) with zero paid dependencies.
+   - **MagicaCloth2** — Mirrors `VivaCollider` and `VivaPhysicsBone` onto `MagicaCloth` (`BoneCloth`) and `MagicaSphereCollider` / `MagicaCapsuleCollider`.
+   - **FreeSpringBone** — Uses the built-in 90 Hz PBD SpringBone simulator.
+2. **Enter Play Mode & Test in Scene View:**
+   - Open **VivaSDK → MagicaCloth2 Preview**, assign your **Character (Scene)**, and press **Play**.
+   - With **Live Sync (Auto-Update)** enabled, preview components are attached automatically when Play Mode starts and updated whenever you tweak `VivaCollider` or `VivaPhysicsBone` values. You can also click **Sync Now** manually or **Clear Preview Components** to remove them.
+   - Switch back to the **Scene** tab and drag or rotate the character with the Move/Rotate tool to watch hair, skirts, tails, and ears react and collide against your `VivaCollider`s.
+   - Use **Auto-Assign All VivaColliders to PhysicsBones** (or toggle **Fallback: All Colliders**) if your `VivaPhysicsBone.colliders` lists aren't populated yet.
+3. **Add & Move a Scene Fan (Directional Wind):**
+   - Click **Spawn Movable Fan in Scene** to create a `VivaPreviewFan` object aimed at your character.
+   - Move and rotate `VivaPreviewFan` in the **Scene** view to blow hair and clothing from any angle, and adjust **Fan Strength (m/s)**, **Turbulence**, and **Fan Radius / Mode** in the preview window.
+   - Click **Select Fan in Scene** to refocus it or **Remove Fan** when finished.
+4. **Test Animations:**
+   - In Play Mode, drop any `AnimationClip` into the **Play Mode Animation Tester**, adjust **Speed** / **Loop**, and click **Play Animation** to check for clipping during motion.
+5. **Keep Your Play-Mode Tweaks:**
+   - Keep **Keep Play-Mode Tweaks** checked while adjusting `VivaCollider` gizmos (`radius`, `length`, `center`, `direction`) and `VivaPhysicsBone` settings in Play Mode—your edits are automatically saved and re-applied when you exit Play Mode, while Edit Mode stays clean for **VivaSDK → Character Exporter** (`Ctrl+Z` undo supported).
 
 ## Alternative Workflow (With Blender Edits)
 

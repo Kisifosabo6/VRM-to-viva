@@ -77,6 +77,12 @@ public class VrmToVivaConverter : EditorWindow
             Debug.Log($"[VivaSDK] Converted {converted} MToon/UniGLTF material(s) to lilToon on '{targetCharacter.name}'.");
         }
         GUI.enabled = true;
+
+        EditorGUILayout.Space();
+        if (GUILayout.Button("Open MagicaCloth2 Preview"))
+        {
+            VivaMagicaClothPreviewWindow.ShowWindow();
+        }
     }
 
     private void PrepareCharacter(GameObject root)
